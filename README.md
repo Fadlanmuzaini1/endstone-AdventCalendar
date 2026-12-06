@@ -4,12 +4,6 @@ Kalender hadiah harian bertema Natal untuk **Minecraft Bedrock Dedicated Server*
 framework plugin **Endstone** (Python). Ini adalah adaptasi konsep plugin AdventCalendar Java
 (24/25 hari, hadiah item atau command, klaim terlewat, batas per IP), ditulis ulang untuk API Endstone.
 
-> **Status jujur:** kode lolos **162 unit test** dan wheel berhasil di-build, tetapi semua test berjalan
-> terhadap *model palsu (fake)* dari API Endstone yang ditulis mengikuti dokumentasi resmi. Plugin ini
-> **belum pernah dijalankan di server Bedrock sungguhan**. Lakukan **[daftar uji manual](#10-uji-manual-di-server-bedrock)**
-> sebelum dipakai di server produksi. Item yang paling perlu dibuktikan ditandai di bagian
-> [API yang dipakai](#8-api-endstone-yang-dipakai-dan-status-verifikasinya).
-
 ---
 
 ## Daftar isi
