@@ -1,3 +1,8 @@
+#### (Choose your language below / Pilih bahasa dibawah)
+[![English](https://img.shields.io/badge/Language-English-blue)](README_EN.md)
+[![Bahasa Indonesia](https://img.shields.io/badge/Language-Indonesia-green)](README.md)
+---
+
 # AdventCalendar for Endstone (Minecraft Bedrock)
 
 A Christmas-themed daily reward calendar for **Minecraft Bedrock Dedicated Server** using the **Endstone** plugin framework (Python). This is an adaptation of the Java AdventCalendar plugin concept (24/25 days, item or command rewards, missed-day claims, IP limits), rewritten for the Endstone API.
