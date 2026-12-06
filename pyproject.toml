@@ -1,0 +1,20 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "endstone-advent-calendar"
+version = "0.1.0"
+description = "Kalender Advent (hadiah harian bertema Natal) untuk Endstone / Minecraft Bedrock"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+# Selain stdlib (sqlite3, zoneinfo, threading, queue). zoneinfo di Windows butuh tzdata.
+dependencies = ["tzdata; sys_platform == 'win32'"]
+
+# Entry point resmi Endstone: <nama-plugin> = "<paket>:<KelasPlugin>"
+[project.entry-points."endstone"]
+advent-calendar = "endstone_advent_calendar:AdventCalendarPlugin"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/endstone_advent_calendar"]

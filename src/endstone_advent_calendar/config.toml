@@ -1,0 +1,245 @@
+# =====================================================================
+#  AdventCalendar - config.toml
+#  Endstone memakai TOML (bukan YAML) untuk konfigurasi plugin.
+#  Setelah mengedit, jalankan:  /adventcalendar admin reload
+# =====================================================================
+
+[calendar]
+year = 0                      # 0 = ikuti tahun berjalan; isi 2026 dst. untuk mengunci tahun
+month = 12                    # bulan kalender (1-12). Default: Desember
+timezone = "Asia/Jakarta"     # nama zona IANA; semua tanggal dihitung dengan zona ini
+days = 24                     # 24 atau 25 hari
+allow-expired-claims = 0      # 0 = tidak boleh klaim yang terlewat | -1 = tanpa batas | N = maks N hari ke belakang
+max-claims-per-ip = 3         # -1 = nonaktif. Lihat README: IP hanya tersedia bila server memberikannya
+ip-limit-scope = "day"        # "day"    = maks N akun per IP untuk hadiah hari yang SAMA
+                              # "period" = maks N akun per IP untuk seluruh kalender (bulan ini)
+                              # "total"  = maks N total klaim (semua akun) per IP pada kalender ini
+# Alamat yang dianggap "tidak ada IP" (limit tidak diberlakukan). Penting bila server berada di
+# belakang tunnel/proxy sehingga semua pemain tampak berasal dari satu alamat.
+ip-limit-ignored-addresses = ["127.0.0.1", "::1", "localhost"]
+
+[settings]
+notify-on-join = true             # ingatkan pemain yang belum klaim hadiah hari ini saat login
+display-numbers-on-gifts = true   # tampilkan nomor hari pada tombol di GUI
+
+[messages]
+prefix = "§a[Advent Calendar]§r"
+claim-success = "§aHadiah hari %day% berhasil diklaim!"
+already-claimed = "§cHadiah ini sudah diklaim."
+not-unlocked = "§cHadiah ini belum tersedia."
+expired = "§cHadiah ini sudah kedaluwarsa."
+calendar-not-active = "§cKalender belum aktif. Kembali lagi nanti!"
+inventory-full = "§cInventory kamu penuh! Kosongkan dulu lalu coba lagi."
+ip-limit-reached = "§cBatas klaim untuk alamat IP ini sudah tercapai."
+join-reminder = "§eHai %player%! Hadiah hari ke-%day% menunggumu. Ketik §6/adventcalendar"
+no-permission = "§cKamu tidak punya izin untuk perintah ini."
+unknown-command = "§cPerintah tidak dikenal. Ketik §e/adventcalendar help"
+no-reward = "§cHadiah hari ini belum dikonfigurasi. Hubungi admin."
+reward-failed = "§cGagal memberikan hadiah. Coba lagi atau hubungi admin."
+reward-partial = "§eHadiah hari %day% diproses sebagian. Mohon hubungi admin."
+claim-in-progress = "§eKlaim sedang diproses, mohon tunggu sebentar."
+invalid-day = "§cHari tidak valid."
+database-error = "§cTerjadi masalah pada penyimpanan data. Hubungi admin."
+
+# ---------------------------------------------------------------------
+#  HADIAH - satu tabel [rewards.<hari>] per hari.
+#
+#  type = "item"    -> daftar [[rewards.N.items]]: identifier, amount, name?, lore?
+#  type = "command" -> commands = [ ... ] dijalankan oleh KONSOLE server
+#
+#  name = "..." (opsional, per hari) -> nama hadiah yang tampil di GUI.
+#  Item boleh punya enchantment (ID ber-namespace; level 1-255), contoh:
+#    [[rewards.12.items]]
+#    identifier = "minecraft:diamond_sword"
+#    amount = 1
+#    enchantments = { "minecraft:sharpness" = 3, "minecraft:unbreaking" = 2 }
+#  Bila server menolak ID enchantment/item, error muncul di console saat plugin
+#  aktif dan hadiah hari itu dinonaktifkan (tidak ada yang rusak).
+#
+#  Placeholder: %player%  %day%  %prefix%
+#  PENTING: nama pemain Bedrock boleh mengandung spasi. Selalu tulis
+#  "%player%" dalam tanda kutip pada command, mis: give "%player%" minecraft:diamond 10
+# ---------------------------------------------------------------------
+
+[rewards.1]
+type = "item"
+
+[[rewards.1.items]]
+identifier = "minecraft:diamond"
+amount = 10
+
+[rewards.2]
+type = "command"
+name = "16 Emerald"
+commands = [
+  "give \"%player%\" minecraft:emerald 16",
+]
+
+[rewards.3]
+type = "command"
+name = "Ucapan Natal"
+commands = [
+  "say %prefix% Selamat %player%, hadiah hari ke-%day% telah diambil!",
+]
+
+[rewards.4]
+type = "item"
+
+[[rewards.4.items]]
+identifier = "minecraft:cooked_beef"
+amount = 32
+
+[rewards.5]
+type = "item"
+
+[[rewards.5.items]]
+identifier = "minecraft:iron_ingot"
+amount = 32
+
+[rewards.6]
+type = "item"
+
+[[rewards.6.items]]
+identifier = "minecraft:golden_carrot"
+amount = 24
+
+[rewards.7]
+type = "item"
+
+[[rewards.7.items]]
+identifier = "minecraft:gold_ingot"
+amount = 16
+
+[rewards.8]
+type = "item"
+
+[[rewards.8.items]]
+identifier = "minecraft:cake"
+amount = 1
+
+[rewards.9]
+type = "item"
+
+[[rewards.9.items]]
+identifier = "minecraft:experience_bottle"
+amount = 16
+
+[rewards.10]
+type = "item"
+
+[[rewards.10.items]]
+identifier = "minecraft:emerald"
+amount = 32
+
+[rewards.11]
+type = "item"
+
+[[rewards.11.items]]
+identifier = "minecraft:cookie"
+amount = 32
+
+[rewards.12]
+type = "item"
+
+[[rewards.12.items]]
+identifier = "minecraft:diamond"
+amount = 15
+name = "§bHadiah Pertengahan"
+lore = ["§7Advent Calendar - Hari 12"]
+
+[rewards.13]
+type = "item"
+
+[[rewards.13.items]]
+identifier = "minecraft:snowball"
+amount = 16
+
+[rewards.14]
+type = "item"
+
+[[rewards.14.items]]
+identifier = "minecraft:cooked_salmon"
+amount = 32
+
+[rewards.15]
+type = "item"
+
+[[rewards.15.items]]
+identifier = "minecraft:lapis_lazuli"
+amount = 32
+
+[rewards.16]
+type = "item"
+
+[[rewards.16.items]]
+identifier = "minecraft:experience_bottle"
+amount = 32
+
+[rewards.17]
+type = "item"
+
+[[rewards.17.items]]
+identifier = "minecraft:emerald"
+amount = 48
+
+[rewards.18]
+type = "item"
+
+[[rewards.18.items]]
+identifier = "minecraft:golden_apple"
+amount = 4
+
+[rewards.19]
+type = "item"
+
+[[rewards.19.items]]
+identifier = "minecraft:diamond"
+amount = 20
+
+[rewards.20]
+type = "item"
+
+[[rewards.20.items]]
+identifier = "minecraft:cooked_porkchop"
+amount = 48
+
+[rewards.21]
+type = "item"
+
+[[rewards.21.items]]
+identifier = "minecraft:enchanted_golden_apple"
+amount = 1
+name = "§6Apel Natal"
+lore = ["§7Advent Calendar - Hari 21"]
+
+[rewards.22]
+type = "item"
+
+[[rewards.22.items]]
+identifier = "minecraft:netherite_scrap"
+amount = 4
+
+[rewards.23]
+type = "item"
+
+[[rewards.23.items]]
+identifier = "minecraft:totem_of_undying"
+amount = 1
+
+[rewards.24]
+type = "item"
+
+[[rewards.24.items]]
+identifier = "minecraft:netherite_ingot"
+amount = 1
+name = "§cHadiah Malam Natal"
+lore = ["§7Advent Calendar - Hari 24"]
+
+[rewards.25]
+type = "item"
+
+[[rewards.25.items]]
+identifier = "minecraft:diamond_block"
+amount = 4
+name = "§aHadiah Natal"
+lore = ["§7Advent Calendar - Hari 25"]
