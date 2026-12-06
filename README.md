@@ -1,3 +1,8 @@
+#### (Choose your language below / Pilih bahasa dibawah)
+[![English](https://img.shields.io/badge/Language-English-blue)](README_EN.md)
+[![Bahasa Indonesia](https://img.shields.io/badge/Language-Indonesia-green)](README.md)
+---
+
 # AdventCalendar untuk Endstone (Minecraft Bedrock)
 
 Kalender hadiah harian bertema Natal untuk **Minecraft Bedrock Dedicated Server** yang memakai
